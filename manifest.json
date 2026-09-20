@@ -1,0 +1,28 @@
+{
+  "name": "YTShorts_Blocker",
+  "version": "1.9",
+  "manifest_version": 3,
+  "description": "Blocks YouTube Shorts after 1 minute.",
+  "permissions": ["tabs", "scripting"],
+  "host_permissions": ["https://www.youtube.com/*"],
+  "content_scripts": [
+    {
+      "matches": ["*://www.youtube.com/*"],
+      "js": ["content.js"]
+    }
+  ],
+"web_accessible_resources": [
+  {
+    "resources": ["block.html", "block.js", "focus.mp4"],
+    "matches": ["<all_urls>"]
+  }
+]
+
+  ,
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  }
+}
+
