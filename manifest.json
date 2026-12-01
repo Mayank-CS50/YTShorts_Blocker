@@ -2,9 +2,18 @@
   "name": "YTShorts_Blocker",
   "version": "1.9",
   "manifest_version": 3,
-  "description": "Blocks YouTube Shorts after 1 minute.",
-  "permissions": ["tabs", "scripting"],
+  "description": "Blocks YouTube Shorts after 1 minute and lets you toggle the YouTube feed.",
+  "permissions": ["tabs", "scripting", "storage"],
   "host_permissions": ["https://www.youtube.com/*"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "YTShorts_Blocker",
+    "default_icon": {
+      "16": "assets/icon16.png",
+      "48": "assets/icon48.png",
+      "128": "assets/icon128.png"
+    }
+  },
   "content_scripts": [
     {
       "matches": ["*://www.youtube.com/*"],

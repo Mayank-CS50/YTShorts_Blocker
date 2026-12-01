@@ -1,4 +1,51 @@
 (function () {
+  const FEED_STYLE_ID = "yt-feed-blocker-style";
+
+  function applyFeedBlocking(enabled) {
+    const existing = document.getElementById(FEED_STYLE_ID);
+    if (!enabled) {
+      if (existing) existing.remove();
+      return;
+    }
+    if (existing) return;
+
+    const style = document.createElement("style");
+    style.id = FEED_STYLE_ID;
+    style.textContent = `
+      ytd-browse[page-subtype="home"] ytd-rich-grid-renderer,
+      ytd-browse[page-subtype="home"] ytd-feed-filter-chip-bar-renderer,
+      ytd-watch-next-secondary-results-renderer,
+      #related {
+        display: none !important;
+      }
+      ytd-browse[page-subtype="home"] #primary::after {
+        content: "YouTube feed is hidden. Use search or subscriptions to stay focused.";
+        display: block;
+        margin: 80px auto;
+        padding: 20px 28px;
+        max-width: 460px;
+        text-align: center;
+        font-family: system-ui, sans-serif;
+        font-size: 15px;
+        color: #aaa;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 12px;
+      }
+    `;
+    (document.head || document.documentElement).appendChild(style);
+  }
+
+  chrome.storage.local.get({ hideFeed: false }, ({ hideFeed }) => {
+    applyFeedBlocking(Boolean(hideFeed));
+  });
+
+  chrome.storage.onChanged.addListener((changes, areaName) => {
+    if (areaName === "local" && changes.hideFeed) {
+      applyFeedBlocking(Boolean(changes.hideFeed.newValue));
+    }
+  });
+
   let timerStartTime = null;
   let popupEl = null;
   let popupInterval = null;
